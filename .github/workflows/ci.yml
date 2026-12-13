@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Ruby syntax check on all formulas
+        run: |
+          for f in Formula/*.rb; do
+            ruby -c "$f"
+          done
+
+      - name: Shellcheck updater script
+        run: shellcheck scripts/update.sh
+
+      - name: Verify every formula release URL resolves (HTTP 200)
+        run: |
+          grep -hEo 'https://github\.com/17robots/[^"]+\.tar\.gz' Formula/*.rb | while read -r url; do
+            code=$(curl -fsSLI -o /dev/null -w '%{http_code}' "$url")
+            echo "$code  $url"
+            test "$code" = "200"
+          done
