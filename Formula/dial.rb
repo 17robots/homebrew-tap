@@ -1,24 +1,24 @@
 class Dial < Formula
   desc "Shamir-sealed secrets manager, Vault Transit-compatible KMS, PKI CA, and TOTP vault"
   homepage "https://17robots.github.io/dial/"
-  version "0.4.7"
+  version "0.4.8"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/17robots/dial/releases/download/v0.4.7/dial-0.4.7-macos-aarch64.tar.gz"
-      sha256 "8ac095ecce9b8a8861f866030eaae3418bbed1ad22a1322c7a1342edd535be7b"
+      url "https://github.com/17robots/dial/releases/download/v0.4.8/dial-0.4.8-macos-aarch64.tar.gz"
+      sha256 "b9b0ab9f828d3f01c567b3d7fe715575d8108d743b42657ab722d6b526614d21"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/17robots/dial/releases/download/v0.4.7/dial-0.4.7-linux-x86_64.tar.gz"
-      sha256 "5e03e7eecdb8bcd873a72dd8170f5ef5fda60776470d59c4f9060a96ce6de13c"
+      url "https://github.com/17robots/dial/releases/download/v0.4.8/dial-0.4.8-linux-x86_64.tar.gz"
+      sha256 "c640a296c965f6bb423a34108673ba1445f7fdd604c59e4a2fdcd2fa33317530"
     end
     on_arm do
-      url "https://github.com/17robots/dial/releases/download/v0.4.7/dial-0.4.7-linux-aarch64.tar.gz"
-      sha256 "aa8cc832268c7f5df012e10364507937498f27bb779b50f8f0d44ad2d270b772"
+      url "https://github.com/17robots/dial/releases/download/v0.4.8/dial-0.4.8-linux-aarch64.tar.gz"
+      sha256 "c9f52e84cae5c37168424be4d07a71645c743a6c2b8de6c0e0b08c52f0a50c2c"
     end
   end
 
