@@ -1,24 +1,24 @@
 class Door < Formula
   desc "Zero-trust private access gateway with JIT approvals, outbound connectors, and web app proxy"
   homepage "https://17robots.github.io/door/"
-  version "0.8.12"
+  version "0.8.13"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/17robots/door/releases/download/v0.8.12/door-0.8.12-macos-aarch64.tar.gz"
-      sha256 "162f045c43e34d70b25a1bd56709d4e4d8b65552a00281adc5a0a1815a5cb293"
+      url "https://github.com/17robots/door/releases/download/v0.8.13/door-0.8.13-macos-aarch64.tar.gz"
+      sha256 "f128bff37a33ec4ca56d104aa5bdae7d00a4b6fcc6299ea0e95c0b432bacf661"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/17robots/door/releases/download/v0.8.12/door-0.8.12-linux-x86_64.tar.gz"
-      sha256 "b7482bab8b0cf698901bb4fdaa69ea931cffc1bf610965ced29ffbfac857e08e"
+      url "https://github.com/17robots/door/releases/download/v0.8.13/door-0.8.13-linux-x86_64.tar.gz"
+      sha256 "fcaa27c5fbff02dfba394c9a03af5fd1136f14305961f71d1c73bac5e1457871"
     end
     on_arm do
-      url "https://github.com/17robots/door/releases/download/v0.8.12/door-0.8.12-linux-aarch64.tar.gz"
-      sha256 "3175e17c728e251b9914b16fc6d602c2636ed6f68b4c417c4c1b7c645710b4c3"
+      url "https://github.com/17robots/door/releases/download/v0.8.13/door-0.8.13-linux-aarch64.tar.gz"
+      sha256 "897e2e87a2256a469147d4ef90c175eb5ad67efb13f41a2640716b3e147a9471"
     end
   end
 
