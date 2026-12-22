@@ -1,24 +1,24 @@
 class Dam < Formula
   desc "DCF-native Infrastructure as Code engine with built-in cloud and 17robots providers"
   homepage "https://17robots.github.io/dam/"
-  version "0.32.15"
+  version "0.33.3"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/17robots/dam/releases/download/v0.32.15/dam-0.32.15-macos-aarch64.tar.gz"
-      sha256 "506d2611448d4fcfde247126ddc5ef41966f1649fcf739d83c48cee3afa76f90"
+      url "https://github.com/17robots/dam/releases/download/v0.33.3/dam-0.33.3-macos-aarch64.tar.gz"
+      sha256 "c8e51d3a8f4b3a8e50111bc794cb78072faf7a72fd9116ddc86ba087af0d8a84"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/17robots/dam/releases/download/v0.32.15/dam-0.32.15-linux-x86_64.tar.gz"
-      sha256 "f21311119886f83866ae5fe9d175826bfa5631574b322f891f0cdcde902eea2a"
+      url "https://github.com/17robots/dam/releases/download/v0.33.3/dam-0.33.3-linux-x86_64.tar.gz"
+      sha256 "58db62f9c4657e4d3ddc3b6c274dd4b08c55a942b748d987bb53b136dd5f16be"
     end
     on_arm do
-      url "https://github.com/17robots/dam/releases/download/v0.32.15/dam-0.32.15-linux-aarch64.tar.gz"
-      sha256 "a28365b0361c8370572bb3df0878916911ed79ffa04a92baf8f0b7a6c7d16a55"
+      url "https://github.com/17robots/dam/releases/download/v0.33.3/dam-0.33.3-linux-aarch64.tar.gz"
+      sha256 "0e6af37f805547a25f50ea38dc47d1af2cbb0cdd91ed1cd16006ee29143fd98c"
     end
   end
 
