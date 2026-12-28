@@ -1,24 +1,24 @@
 class Dcf < Formula
   desc "Typed configuration format, schema validator, and LSP for the 17robots suite"
   homepage "https://17robots.github.io/dcf/"
-  version "0.18.10"
+  version "0.18.15"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/17robots/dcf/releases/download/v0.18.10/dcf-0.18.10-macos-aarch64.tar.gz"
-      sha256 "07d4040311db76ec32f680fd9f51622fc6669cb7791d819054c84fce583fb0dc"
+      url "https://github.com/17robots/dcf/releases/download/v0.18.15/dcf-0.18.15-macos-aarch64.tar.gz"
+      sha256 "65352710d1c4f9dd2c3c909daa042c548c9586fef6efbd5f95473300b4485952"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/17robots/dcf/releases/download/v0.18.10/dcf-0.18.10-linux-x86_64.tar.gz"
-      sha256 "04a9405ff1c979014b4d2d62721118779a41f5be0ecf004e66685e669bf68016"
+      url "https://github.com/17robots/dcf/releases/download/v0.18.15/dcf-0.18.15-linux-x86_64.tar.gz"
+      sha256 "24793e6698502f4923c0af602093ea0ec89e796e246a256e57c35ff43b744767"
     end
     on_arm do
-      url "https://github.com/17robots/dcf/releases/download/v0.18.10/dcf-0.18.10-linux-aarch64.tar.gz"
-      sha256 "2aece5fa805a54abaa7daa53ec8d1786e3df52de5e9eef2319bbdae21bb150f9"
+      url "https://github.com/17robots/dcf/releases/download/v0.18.15/dcf-0.18.15-linux-aarch64.tar.gz"
+      sha256 "5a06fa6647d100571d11a8d15bf8479c03b85b27b671a9e74035294a2c43e70f"
     end
   end
 
