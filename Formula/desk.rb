@@ -1,24 +1,24 @@
 class Desk < Formula
   desc "Single-binary container and workload orchestrator driven by typed DCF manifests"
   homepage "https://17robots.github.io/desk/"
-  version "0.28.18"
+  version "0.28.24"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/17robots/desk/releases/download/v0.28.18/desk-0.28.18-macos-aarch64.tar.gz"
-      sha256 "1cd6387cad3d85a01bfa9537ba10c16deb95e60cd32fe551c7f8bcda7cb54ff0"
+      url "https://github.com/17robots/desk/releases/download/v0.28.24/desk-0.28.24-macos-aarch64.tar.gz"
+      sha256 "bb8faba64f2b53deead03e63670931f5ff9d308620cdd678c0461d4662f32780"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/17robots/desk/releases/download/v0.28.18/desk-0.28.18-linux-x86_64.tar.gz"
-      sha256 "5964c9c04ccd0cd9beaf3e52a3b7576457d3bdc3aae03a6b01319d3d454228f3"
+      url "https://github.com/17robots/desk/releases/download/v0.28.24/desk-0.28.24-linux-x86_64.tar.gz"
+      sha256 "45c8e92badd9b61c52fe5f860b8bfc328b49080716fdd4dfb9d1e606d23a340d"
     end
     on_arm do
-      url "https://github.com/17robots/desk/releases/download/v0.28.18/desk-0.28.18-linux-aarch64.tar.gz"
-      sha256 "4cda63f5556b54fa0209df771289af73e6037f9565d3156dbcd042ec98a579d8"
+      url "https://github.com/17robots/desk/releases/download/v0.28.24/desk-0.28.24-linux-aarch64.tar.gz"
+      sha256 "9660eba4c48374ea3be92981a039f46dcbfd6a4e4911ac6bb65882ca28808003"
     end
   end
 
