@@ -1,24 +1,25 @@
 class Deck < Formula
   desc "Local task runner and approval-gated infrastructure & recipe pipeline server"
   homepage "https://17robots.github.io/deck/"
-  version "0.3.23"
+  version "0.3.24"
   license "MIT"
 
   on_macos do
+    depends_on arch: :arm64
     on_arm do
-      url "https://github.com/17robots/deck/releases/download/v0.3.23/deck-0.3.23-macos-aarch64.tar.gz"
-      sha256 "fa0a6fbe00b3f0dab047e26c3785d57e0c13a631cf59923b763881ef2fcfc6c1"
+      url "https://github.com/17robots/deck/releases/download/v0.3.24/deck-0.3.24-macos-aarch64.tar.gz"
+      sha256 "4ad879158e6af8b496771c813bd397af6406aa1d063d2d091206d811541525fe"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/17robots/deck/releases/download/v0.3.23/deck-0.3.23-linux-x86_64.tar.gz"
-      sha256 "3ceaf661c9b3791b76ba2c04cb7a25cc845184daf46e1eb0a4a30ef0a2e6a90f"
+      url "https://github.com/17robots/deck/releases/download/v0.3.24/deck-0.3.24-linux-x86_64.tar.gz"
+      sha256 "7ac48d047a825a1ddd889742d0060336e6ae147bb58cda0922a0e88c3068ea5e"
     end
     on_arm do
-      url "https://github.com/17robots/deck/releases/download/v0.3.23/deck-0.3.23-linux-aarch64.tar.gz"
-      sha256 "8b11a3d1f9b503dd3be3de8e5fbd48c539241727d1eae4bac43b050bbf7fd22a"
+      url "https://github.com/17robots/deck/releases/download/v0.3.24/deck-0.3.24-linux-aarch64.tar.gz"
+      sha256 "b54c1b42751a293fb23c3f150200c44ff0ea8a9d578053bd64926c5baaee7b64"
     end
   end
 

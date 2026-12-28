@@ -1,0 +1,105 @@
+name: bump
+
+on:
+  repository_dispatch:
+    types: [release-published]
+  workflow_dispatch:
+    inputs:
+      tools:
+        description: 'Space-separated tools to refresh (leave blank for all)'
+        required: false
+        default: ''
+        type: string
+  schedule:
+    - cron: '17 6 * * *'
+
+permissions: {}
+
+concurrency:
+  group: bump-formulas
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Refresh formulas with Ed25519 release signature verification
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISPATCH_TOOL: ${{ github.event.client_payload.tool }}
+          DISPATCH_TAG: ${{ github.event.client_payload.tag }}
+          INPUT_TOOLS: ${{ inputs.tools }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${INPUT_TOOLS}" ]; then
+            read -r -a args <<< "${INPUT_TOOLS}"
+          elif [ -n "${DISPATCH_TOOL}" ]; then
+            if [ -n "${DISPATCH_TAG}" ]; then
+              args=("${DISPATCH_TOOL}@${DISPATCH_TAG}")
+            else
+              args=("${DISPATCH_TOOL}")
+            fi
+          fi
+          ./scripts/update.sh "${args[@]}"
+
+      - name: Ruby syntax check on all formulas
+        run: |
+          for f in Formula/*.rb; do
+            ruby -c "$f"
+          done
+
+      - name: Shellcheck updater script
+        run: shellcheck scripts/update.sh
+
+      - name: Verify every formula release URL resolves (HTTP 200)
+        run: |
+          grep -hEo 'https://github\.com/17robots/[^"]+\.tar\.gz' Formula/*.rb | while read -r url; do
+            code=$(curl -fsSLI --proto '=https' --tlsv1.2 -o /dev/null -w '%{http_code}' "$url")
+            echo "$code  $url"
+            test "$code" = "200"
+          done
+
+      - name: Commit or open PR when formulas changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet Formula/ && [ -z "$(git ls-files --others --exclude-standard Formula/)" ]; then
+            echo "All formulas are already up to date."
+            exit 0
+          fi
+
+          changed="$(git status --porcelain Formula/ | awk '{print $2}' | xargs -r -n1 basename | sed 's/\.rb$//' | tr '\n' ' ' | sed 's/ $//')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/
+          git commit -m "chore(formula): bump ${changed}"
+
+          if git push origin HEAD:main; then
+            echo "Pushed updated formulas directly to main: ${changed}"
+          else
+            branch="bot/bump-formulas"
+            git push --force origin "HEAD:refs/heads/${branch}"
+            pr_num="$(gh pr list --head "${branch}" --state open --json number --jq '.[0].number // empty')"
+            if [ -n "$pr_num" ]; then
+              gh pr edit "$pr_num" \
+                --title "chore(formula): bump ${changed}" \
+                --body "Automated Homebrew formula refresh verified against Ed25519 release signatures and HTTP 200 checks."
+            else
+              gh pr create \
+                --base main \
+                --head "${branch}" \
+                --title "chore(formula): bump ${changed}" \
+                --body "Automated Homebrew formula refresh verified against Ed25519 release signatures and HTTP 200 checks."
+            fi
+          fi
