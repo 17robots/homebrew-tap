@@ -1,25 +1,25 @@
 class Draw < Formula
   desc "Schema-checked OCI container and VM image builder with SBOM gates and Ed25519 signing"
   homepage "https://17robots.github.io/draw/"
-  version "0.14.9"
+  version "0.14.10"
   license "MIT"
 
   on_macos do
     depends_on arch: :arm64
     on_arm do
-      url "https://github.com/17robots/draw/releases/download/v0.14.9/draw-0.14.9-macos-aarch64.tar.gz"
-      sha256 "7c2f982c1e935daa489190c592aca31773c790a2ba7571a90ede4a024985647e"
+      url "https://github.com/17robots/draw/releases/download/v0.14.10/draw-0.14.10-macos-aarch64.tar.gz"
+      sha256 "74f9524c64282fb275c06a326cef0c334ee71c1ed03d7a81e93cc9c66b5ceec2"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/17robots/draw/releases/download/v0.14.9/draw-0.14.9-linux-x86_64.tar.gz"
-      sha256 "84aa649c77820e20f7512395b5809fb9164493d6d1adb22a61542bc51e54c029"
+      url "https://github.com/17robots/draw/releases/download/v0.14.10/draw-0.14.10-linux-x86_64.tar.gz"
+      sha256 "53cef256992fc47719a67d8481a8fa149707f63e4f9209a2532cd62828339149"
     end
     on_arm do
-      url "https://github.com/17robots/draw/releases/download/v0.14.9/draw-0.14.9-linux-aarch64.tar.gz"
-      sha256 "44e63d974ece512bb070dba29a0f69c1c9bf602daf310e45a38df6f46a6b816d"
+      url "https://github.com/17robots/draw/releases/download/v0.14.10/draw-0.14.10-linux-aarch64.tar.gz"
+      sha256 "fc0dd053aa3fe1fcd4c6bd0845aa1e8896e1ec5b1cf57a7051409a8b7a117abf"
     end
   end
 
